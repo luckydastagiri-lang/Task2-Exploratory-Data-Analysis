@@ -1,0 +1,74 @@
+# SQL-Style Business Questions – Task 2
+
+As part of Task 2 (Exploratory Data Analysis & Business Intelligence), I framed business-oriented SQL queries to extract meaningful insights from the sales dataset.
+
+Even though analysis was performed using Pandas, the following queries represent how the same analysis would be executed in SQL.
+
+---
+
+## 1️⃣ Top 5 Products by Total Revenue
+
+### SQL Query:
+```sql
+SELECT Product, SUM(Sales) AS Total_Revenue
+FROM sales
+GROUP BY Product
+ORDER BY Total_Revenue DESC
+LIMIT 5;
+
+Pandas Equivalent:
+
+df.groupby('Product')['Sales'].sum().sort_values(ascending=False).head()
+
+Insight:
+
+Laptop generates the highest revenue, followed by Tablet and Monitor. High-priced products contribute significantly to total revenue.
+
+2️⃣ Region-wise Total Revenue
+SQL Query:
+SELECT Region, SUM(Sales) AS Total_Revenue
+FROM sales
+GROUP BY Region
+ORDER BY Total_Revenue DESC;
+
+Pandas Equivalent:
+df.groupby('Region')['Sales'].sum().sort_values(ascending=False)
+
+Insight:
+
+The West region contributes the highest revenue, while North generates comparatively lower sales.
+
+3️⃣ Average Order Value (AOV)
+SQL Query:
+SELECT AVG(Sales) AS Average_Order_Value
+FROM sales;
+Pandas Equivalent:
+df['Sales'].mean()
+Insight:
+
+The average order value represents the typical revenue generated per transaction.
+
+4️⃣ Monthly Revenue Trend
+SQL Query:
+SELECT strftime('%m', Order_Date) AS Month,
+       SUM(Sales) AS Monthly_Revenue
+FROM sales
+GROUP BY Month
+ORDER BY Month;
+Pandas Equivalent:
+df['Month'] = df['Order_Date'].dt.month
+df.groupby('Month')['Sales'].sum()
+Insight:
+
+Sales fluctuate across months, with certain months showing peak performance.
+
+5️⃣ Category-wise Revenue Contribution
+SQL Query:
+SELECT Category, SUM(Sales) AS Total_Revenue
+FROM sales
+GROUP BY Category;
+Pandas Equivalent:
+df.groupby('Category')['Sales'].sum()
+Insight:
+
+Electronics category generates significantly higher revenue compared to Accessories.
